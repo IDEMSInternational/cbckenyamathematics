@@ -713,6 +713,120 @@ section.hero ul {
 }
 
 /* ===========================
+   Textbook versions and editions
+   (kept after .btn so these rules win over it)
+   =========================== */
+.btn-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Stacked version buttons on a card (e.g. Student version / Teacher version) */
+.resource-versions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 200px;
+}
+
+/* Teacher version: outlined in dark teal, the partner of the filled student button */
+.btn-teacher {
+    border-color: var(--secondary-color);
+}
+
+/* A version whose link is not ready yet */
+.btn-coming-soon,
+.btn-coming-soon:hover {
+    background: #eef3f5;
+    color: #55666b;
+    border: 1px dashed #b7c6cb;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Cards with editions (e.g. Grade 12 Core / Essential): panels sit under the description */
+.resource-card--editions {
+    grid-template-columns: 48px 1fr;
+}
+
+.resource-editions {
+    grid-column: 2 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.resource-edition {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.resource-edition h5 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+
+.resource-edition p {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.resource-edition-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.resource-edition-buttons .btn {
+    flex: 1 1 160px;
+}
+
+/* Short note above the textbook list explaining the two versions */
+/* .version-explainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin-top: 1.25rem;
+    padding: 14px 18px;
+    background: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.version-explainer p {
+    flex: 1 1 320px;
+    margin: 0;
+}
+
+.version-explainer strong {
+    color: var(--secondary-color);
+} */
+
+@media (max-width: 700px) {
+    .resource-card--editions {
+        grid-template-columns: 1fr;
+    }
+    .resource-editions {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr;
+    }
+    .resource-versions {
+        min-width: 0;
+    }
+}
+
+/* ===========================
    Footer
    =========================== */
 footer {

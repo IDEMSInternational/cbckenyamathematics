@@ -25,3 +25,6 @@ npm-debug.log*
 # Temporary files
 *.tmp
 *.temp
+
+# Local working notes (kept on this machine only)
+TEXTBOOK-VERSIONS-STEPS.md

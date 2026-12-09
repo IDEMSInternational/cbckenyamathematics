@@ -29,29 +29,52 @@
   {
     "id": "resource-tb-10",
     "title": "Grade 10 Mathematics Textbook",
-    "shortDescription": "An online book for Grade 10 Mathematics CBC. The teacher version allows for seamless feedback to be given.",
-    "longDescription": "This is an interactive online textbook that spans the entire Grade 10 Mathematics Curriculum. It includes carefully designed questions that provide students with instantaneous feedback. The teacher version allows for seamless feedback to be given.",
+    "shortDescription": "An interactive online textbook for Grade 10 Mathematics CBC, with student and teacher versions.",
+    "longDescription": "An interactive online textbook spanning the entire Grade 10 Mathematics Curriculum, with carefully designed questions that give students instant feedback.",
     "type": "Textbook",
     "icon": "📘",
-    "link": "https://innodems.github.io/CBC-Grade-10-Maths/frontmatter.html"
+    "versions": [
+      { "audience": "student", "link": "https://innodems.github.io/CBC-Grade-10-Maths/student/frontmatter.html" },
+      { "audience": "teacher", "link": "https://innodems.github.io/CBC-Grade-10-Maths/frontmatter.html" }
+    ]
   },
   {
     "id": "resource-tb-11",
     "title": "Grade 11 Mathematics Textbook",
-    "shortDescription": "An interactive electronic textbook for Grade 11 Mathematics CBC (Coming Soon).",
-    "longDescription": "This interactive online textbook for Grade 11 Mathematics is currently in development.",
+    "shortDescription": "An interactive online textbook for Grade 11 Mathematics CBC, with student and teacher versions.",
+    "longDescription": "An interactive digital textbook aligned with the Grade 11 Mathematics curriculum, featuring engaging activities, interactive animations, and questions that provide learners with immediate feedback.",
     "type": "Textbook",
     "icon": "📘",
-    "link": "#"
+    "versions": [
+      { "audience": "student", "link": "https://innodems.github.io/CBC-Grade-11-Maths/student/frontmatter.html" },
+      { "audience": "teacher", "link": "https://innodems.github.io/CBC-Grade-11-Maths/web/frontmatter.html" }
+    ]
   },
   {
     "id": "resource-tb-12",
     "title": "Grade 12 Mathematics Textbook",
-    "shortDescription": "An interactive electronic textbook for Grade 12 Mathematics CBC (Coming Soon).",
-    "longDescription": "This interactive online textbook for Grade 12 Mathematics is currently in development.",
+    "shortDescription": "An interactive online textbook for Grade 12 Mathematics CBC, in Core and Essential editions.",
+    "longDescription": "Interactive digital textbooks covering the Grade 12 Mathematics curriculum, featuring engaging learning activities, interactive animations and assessment questions that provide learners with instant feedback. The resources cover both Core Mathematics and Essential Mathematics, serving learners across the different Senior School pathways.",
     "type": "Textbook",
     "icon": "📘",
-    "link": "#"
+    "editions": [
+      {
+        "name": "Core Mathematics",
+        "description": "For learners pursuing the Science, Technology, Engineering and Mathematics (STEM) pathway.",
+        "versions": [
+          { "audience": "student", "link": "https://innodems.github.io/CBC-Grade-12-Maths/core/students/frontmatter.html" },
+          { "audience": "teacher", "link": "https://innodems.github.io/CBC-Grade-12-Maths/core/teachers/frontmatter.html" }
+        ]
+      },
+      {
+        "name": "Essential Mathematics",
+        "description": "For learners pursuing the Social Sciences or Arts & Sports Science pathways.",
+        "versions": [
+          { "audience": "student", "link": "https://innodems.github.io/CBC-Grade-12-Maths/essential/students/frontmatter.html" },
+          { "audience": "teacher", "link": "https://innodems.github.io/CBC-Grade-12-Maths/essential/teachers/frontmatter.html" }
+        ]
+      }
+    ]
   },
   {
     "id": "resource-lp-7",
