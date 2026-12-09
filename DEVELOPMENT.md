@@ -233,7 +233,19 @@ Each entry supports the following fields:
 | `longDescription` | Full description shown on the resource card |
 | `type` | `Textbook` or `Training Course` — controls which page the resource appears on |
 | `icon` | Emoji icon shown on the card |
-| `link` | URL to the resource |
+| `link` | URL to the resource (cards with a single "Access resource" button) |
+| `versions` | *Optional.* A list of versions of the resource, each shown as its own button (see below) |
+| `editions` | *Optional.* A list of editions, each shown as a panel with its own version buttons (see below) |
+
+The card's buttons follow the fields an entry has, so any grade can gain versions or editions by editing this file alone:
+
+- **`editions`** present: one panel per edition (e.g. Grade 12 Core and Essential), each with its own buttons.
+- **`versions`** present: one button per version (e.g. Learner version and Teacher version).
+- **Neither**: a single "Access resource" button that uses `link`.
+
+Each version has an `audience` and a `link`. The `audience` sets the button's wording and style: `"student"` shows as **Learner version** and `"teacher"` as **Teacher version**. Keep the value spelled `"student"` in the JSON; the website looks for that word. An optional `label` replaces the default wording. A version whose `link` is empty (`""`) or `"#"` shows as a greyed-out "coming soon" label until its URL is filled in. Each edition has a `name`, an optional one-line `description`, and its own `versions` list.
+
+Links to other websites (starting with `http://` or `https://`) open in a new tab. Links within this site, such as `index.html?page=...`, open in the same tab.
 
 Example entry:
 ```json
@@ -245,6 +257,48 @@ Example entry:
   "type": "Textbook",
   "icon": "📄",
   "link": "https://example.com/printable-textbook.pdf"
+}
+```
+
+Example entry with learner and teacher versions:
+```json
+{
+  "id": "resource-tb-11",
+  "title": "Grade 11 Mathematics Textbook",
+  "type": "Textbook",
+  "icon": "📘",
+  "versions": [
+    { "audience": "student", "link": "https://example.com/grade-11-student/" },
+    { "audience": "teacher", "link": "https://example.com/grade-11-teacher/" }
+  ]
+}
+```
+
+Example entry with editions, each with learner and teacher versions:
+```json
+{
+  "id": "resource-tb-12",
+  "title": "Grade 12 Mathematics Textbook",
+  "type": "Textbook",
+  "icon": "📘",
+  "editions": [
+    {
+      "name": "Core Mathematics",
+      "description": "For learners taking the STEM pathway.",
+      "versions": [
+        { "audience": "student", "link": "https://example.com/grade-12-core-student/" },
+        { "audience": "teacher", "link": "https://example.com/grade-12-core-teacher/" }
+      ]
+    },
+    {
+      "name": "Essential Mathematics",
+      "description": "For learners in the Social Sciences, and Arts & Sports Science pathways.",
+      "versions": [
+        { "audience": "student", "link": "https://example.com/grade-12-essential-student/" },
+        { "audience": "teacher", "link": "https://example.com/grade-12-essential-teacher/" }
+      ]
+    }
+  ]
 }
 ```
 

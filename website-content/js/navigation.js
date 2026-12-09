@@ -282,20 +282,93 @@ function filterResourcesByType(resources, typeFilter) {
     });
 }
 
+/**
+ * Render one resource card. The card's layout follows what the catalog entry holds:
+ *   - `editions`: one panel per edition, each with its own version buttons (e.g. Grade 12 Core / Essential)
+ *   - `versions`: a column of version buttons (e.g. Student version / Teacher version)
+ *   - otherwise:  a single "Access resource" button that uses `link` (the original behaviour)
+ * So any grade can gain versions or editions by editing resources-catalog.json, with no code change.
+ */
 function renderResourceListCard(resource) {
-    const link = resource.link || '#';
+    const editions = Array.isArray(resource.editions) ? resource.editions : [];
+    const versions = Array.isArray(resource.versions) ? resource.versions : [];
+    const hasEditions = editions.length > 0;
+
+    let actions;
+    if (hasEditions) {
+        actions = `<div class="resource-editions">${editions.map(renderResourceEdition).join('')}</div>`;
+    } else if (versions.length > 0) {
+        actions = `<div class="resource-cta resource-versions">${versions.map(renderVersionButton).join('')}</div>`;
+    } else {
+        const link = resource.link || '#';
+        actions = `
+            <div class="resource-cta">
+                <a href="${link}" class="btn"${linkTargetAttrs(link)}>Access resource</a>
+            </div>`;
+    }
+
     return `
-        <div class="card resource-card">
+        <div class="card resource-card${hasEditions ? ' resource-card--editions' : ''}">
             <div class="resource-icon">${resource.icon || '📘'}</div>
             <div class="resource-body">
                 <h4>${resource.title || '[Resource]'}</h4>
                 <p>${resource.longDescription || ''}</p>
             </div>
-            <div class="resource-cta">
-                <a href="${link}" class="btn">Access resource</a>
-            </div>
+            ${actions}
         </div>
     `;
+}
+
+/**
+ * Button label, style and icon for each version audience.
+ * A version may override the label with its own `label` field.
+ */
+const VERSION_AUDIENCES = {
+    student: {
+        label: 'Learner version',
+        className: 'btn-secondary',
+        icon: '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+    },
+    teacher: {
+        label: 'Teacher version',
+        className: 'btn-teacher',
+        icon: '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>'
+    }
+};
+
+function renderResourceEdition(edition) {
+    const versions = Array.isArray(edition.versions) ? edition.versions : [];
+    const description = edition.description ? `<p>${edition.description}</p>` : '';
+    return `
+        <div class="resource-edition">
+            <h5>${edition.name || '[Edition]'}</h5>
+            ${description}
+            <div class="resource-edition-buttons">${versions.map(renderVersionButton).join('')}</div>
+        </div>
+    `;
+}
+
+/**
+ * A version with an empty link (or "#") is shown as a greyed-out "coming soon" label instead of a link.
+ */
+function renderVersionButton(version) {
+    const audienceKey = (version.audience || '').trim().toLowerCase();
+    const audience = VERSION_AUDIENCES[audienceKey] || { label: 'Open textbook', className: '', icon: '' };
+    const label = version.label || audience.label;
+    const link = (version.link || '').trim();
+
+    if (!link || link === '#') {
+        return `<span class="btn btn-coming-soon" aria-disabled="true">${label} · coming soon</span>`;
+    }
+    return `<a href="${link}" class="btn ${audience.className}"${linkTargetAttrs(link)}>${audience.icon}${label}</a>`;
+}
+
+/**
+ * Links to other websites (textbooks, eCampus courses) open in a new tab.
+ * Links within this site (e.g. index.html?page=...) and "#" stay in the same tab.
+ */
+function linkTargetAttrs(link) {
+    return /^https?:\/\//i.test(link) ? ' target="_blank" rel="noopener noreferrer"' : '';
 }
 
 /**
