@@ -1,32 +1,5 @@
 [
-  {
-    "id": "resource-tb-7",
-    "title": "Grade 7 Mathematics Textbook",
-    "shortDescription": "An interactive electronic textbook for Grade 7 Mathematics CBC.",
-    "longDescription": "This is an interactive online textbook spanning the Grade 7 Mathematics Curriculum, designed to provide students with responsive feedback.",
-    "type": "Textbook",
-    "icon": "📘",
-    "link": "https://innodems.github.io/CBC-Grade-7-Maths/frontmatter.html"
-  },
-  {
-    "id": "resource-tb-8",
-    "title": "Grade 8 Mathematics Textbook",
-    "shortDescription": "An interactive electronic textbook for Grade 8 Mathematics CBC.",
-    "longDescription": "This is an interactive online textbook spanning the Grade 8 Mathematics Curriculum, designed to provide students with responsive feedback.",
-    "type": "Textbook",
-    "icon": "📘",
-    "link": "https://innodems.github.io/CBC-Grade-8-Maths/frontmatter.html"
-  },
-  {
-    "id": "resource-tb-9",
-    "title": "Grade 9 Mathematics Textbook",
-    "shortDescription": "An interactive electronic textbook for Grade 9 Mathematics CBC.",
-    "longDescription": "This is an interactive online textbook spanning the Grade 9 Mathematics Curriculum, designed to provide students with responsive feedback.",
-    "type": "Textbook",
-    "icon": "📘",
-    "link": "https://innodems.github.io/CBC-Grade-9-Maths/frontmatter.html"
-  },
-  {
+{
     "id": "resource-tb-10",
     "title": "Grade 10 Mathematics Textbook",
     "shortDescription": "An interactive online textbook for Grade 10 Mathematics CBC, with student and teacher versions.",
